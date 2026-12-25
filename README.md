@@ -81,9 +81,9 @@ npm ci
 npm run dev
 ```
 
-The frontend expects the API at `http://localhost:8000/api/v1` unless its configuration says otherwise. For container startup, run `docker compose up --build` from `PROJECT_DIR`.
+The frontend expects the API at `http://localhost:8000/api/v1` unless its configuration says otherwise. For container startup, provide a high-entropy `SECRET_KEY` through the environment, then run `docker compose up --build` from `PROJECT_DIR`.
 
-Set `OPENAI_API_KEY` in your environment to use the configured OpenAI client. Do not commit keys. The checked-in Compose file currently includes a development secret value; replace it with a local environment variable before using the stack outside a disposable local environment.
+Set `OPENAI_API_KEY` in your environment to use the configured OpenAI client. Do not commit keys. The backend generates a random process-local signing key when no key is provided; deployments need a stable environment-provided key.
 
 ## Tests
 
@@ -102,7 +102,7 @@ No benchmark results are reported here. The code contains fallback responses, es
 ## Future improvements
 
 - Move the application directory to the repository root and update paths
-- Add configuration validation and remove committed secret defaults
+- Add configuration validation
 - Separate prompts, provider adapters, and orchestration logic
 - Add deterministic unit tests for consensus, errors, and retrieval edge cases
 - Evaluate with a documented dataset split, baselines, and reproducible metrics
