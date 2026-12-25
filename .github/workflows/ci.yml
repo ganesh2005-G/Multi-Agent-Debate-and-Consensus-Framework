@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    branches: ["main", "portfolio/docs-audit"]
   pull_request:
     branches: ["main"]
 
