@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   backend:
     build: ./backend
@@ -10,11 +8,11 @@ services:
       - backend-uploads:/app/uploads
       - backend-vector:/app/vector_db
     environment:
-      - DATABASE_URL=sqlite:///./uploads/debate.db
-      - SECRET_KEY=prodsecretkeychangeinproduction1234567890!
-      - UPLOAD_DIR=uploads
-      - VECTOR_DB_DIR=vector_db
-    restart: always
+      DATABASE_URL: sqlite:///./uploads/debate.db
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in your environment}
+      UPLOAD_DIR: uploads
+      VECTOR_DB_DIR: vector_db
+    restart: unless-stopped
 
   frontend:
     build: ./frontend
@@ -22,10 +20,10 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
     depends_on:
       - backend
-    restart: always
+    restart: unless-stopped
 
 volumes:
   backend-uploads:
