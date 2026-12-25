@@ -24,14 +24,12 @@ def db_session():
         Base.metadata.drop_all(bind=engine)
 
 def test_dataset_files():
-    # Verify that raw and processed datasets exist
+    # The processed benchmark is checked in; the raw download is optional.
     ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-    raw_path = os.path.join(ROOT_DIR, "data", "debate", "raw_dataset.json")
     processed_path = os.path.join(ROOT_DIR, "data", "debate", "processed_dataset.json")
-    
-    assert os.path.exists(raw_path)
+
     assert os.path.exists(processed_path)
-    
+
     with open(processed_path, "r", encoding="utf-8") as f:
         data = json.load(f)
     assert "splits" in data
@@ -47,10 +45,10 @@ def test_debate_dataset_adapter():
     assert len(samples) > 0
     assert "query" in samples[0]
     assert "reference" in samples[0]
-    
+
     gt = adapter.get_ground_truth(samples[0])
     assert gt == samples[0].get("reference")
-    
+
     meta = adapter.get_metadata(samples[0])
     assert meta["exampleId"] == samples[0].get("exampleId")
 
@@ -75,7 +73,7 @@ def test_run_dataset_evaluation(db_session):
         debate_rounds=2,
         retrieval_top_k=2
     )
-    
+
     assert experiment.id is not None
     assert experiment.num_samples == 2
     assert experiment.random_seed == 42
