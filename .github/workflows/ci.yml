@@ -9,6 +9,8 @@ on:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: sqlite:///:memory:
     defaults:
       run:
         working-directory: Multi-Agent-Debate-and-Consensus-Framework-main/Multi-Agent-Debate-and-Consensus-Framework-main/backend
