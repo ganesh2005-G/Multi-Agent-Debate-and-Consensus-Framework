@@ -28,8 +28,7 @@ def test_dataset_files():
     ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
     raw_path = os.path.join(ROOT_DIR, "data", "debate", "raw_dataset.json")
     processed_path = os.path.join(ROOT_DIR, "data", "debate", "processed_dataset.json")
-    
-        assert os.path.exists(processed_path)
+    assert os.path.exists(processed_path)
     
     with open(processed_path, "r", encoding="utf-8") as f:
         data = json.load(f)
